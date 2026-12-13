@@ -1,65 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LotusMartssssss</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Explore Market Routes, your local marketplace for Mango Fruits, electronics, beauty, and sports.">
+  <title>Market Routes | Shop Smart. Live Better.</title>
+  <link rel="stylesheet" href="home/css/home.css">
+  <script src="home/js/home.js" defer></script>
 </head>
 <body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Market Routes home">
+      <svg class="lotus-logo" viewBox="0 0 100 76" role="img" aria-label="Lotus">
+        <path d="M50 68C32 56 32 30 50 8c18 22 18 48 0 60Z"/>
+        <path d="M46 66C24 63 12 46 12 27c21 5 35 18 38 38Z"/>
+        <path d="M54 66c22-3 34-20 34-39-21 5-35 18-38 38Z"/>
+        <path d="M42 67C23 73 9 66 3 53c17-2 31 2 43 12Z"/>
+        <path d="M58 67c19 6 33-1 39-14-17-2-31 2-43 12Z"/>
+        <path class="lotus-base" d="M12 69c22 5 54 5 76 0"/>
+      </svg>
+      <span class="brand-copy">
+        <span class="brand-name">Market <span>Routes</span></span>
+        <span class="brand-tagline">Shop Smart. Live Better.</span>
+      </span>
+    </a>
 
-<header>
-    <div class="logo-section">
-        <h1>🌸 LotusMart</h1>
-        <p>Shop Smart. Live Better ful pack.</p>
+    <label class="location-picker">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"/>
+        <circle cx="12" cy="10" r="2.5"/>
+      </svg>
+      <select id="village-select" aria-label="Select village or city">
+        <option value="atmakur" selected>Atmakur</option>
+      </select>
+      <svg class="select-chevron" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="m3 6 5 5 5-5"/>
+      </svg>
+    </label>
+    <span class="screen-reader-only" id="location-status" role="status" aria-live="polite"></span>
+  </header>
+
+  <main class="hero">
+    <div class="ambient ambient-top" aria-hidden="true"></div>
+    <div class="ambient ambient-bottom" aria-hidden="true"></div>
+    <div class="botanical botanical-left" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="botanical botanical-right" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
     </div>
 
-    <button class="location-btn">
-        📍 Select Villages ▼
-    </button>
-</header>
+    <section class="marketplace" aria-label="Explore Market Routes categories">
+      <div class="flower">
+        <a class="petal petal-mango" href="mango/index.html">
+          <span>Mango Fruits</span>
+        </a>
+        <a class="petal petal-electronics" href="index.html">
+          <span>Electronics</span>
+        </a>
+        <a class="petal petal-beauty" href="index.html">
+          <span>Beauty</span>
+        </a>
+        <a class="petal petal-sports" href="index.html">
+          <span>Sports</span>
+        </a>
 
-<section class="hero">
-
-    <div class="flower">
-
-        <div class="petal electronics">
-            Electronicssss
+        <div class="flower-center" aria-label="Market Routes categories">
+          <svg viewBox="0 0 100 76" aria-hidden="true">
+            <path d="M50 68C32 56 32 30 50 8c18 22 18 48 0 60Z"/>
+            <path d="M46 66C24 63 12 46 12 27c21 5 35 18 38 38Z"/>
+            <path d="M54 66c22-3 34-20 34-39-21 5-35 18-38 38Z"/>
+            <path d="M42 67C23 73 9 66 3 53c17-2 31 2 43 12Z"/>
+            <path d="M58 67c19 6 33-1 39-14-17-2-31 2-43 12Z"/>
+            <path class="lotus-base" d="M12 69c22 5 54 5 76 0"/>
+          </svg>
         </div>
+      </div>
 
-        <div class="petal fashion">
-            Fashionssss
-        </div>
-
-        <div class="petal living">
-            Home & Living
-        </div>
-
-        <div class="petal beauty">
-            Beauty
-        </div>
-
-        <div class="petal sports">
-            Sports
-        </div>
-
-        <div class="petal grocery">
-            Grocery
-        </div>
-
-        <div class="center-logo">
-            🌸
-        </div>
-
-    </div>
-
-</section>
-
-<div class="tagline">
-    <span></span>
-    Everything You Need, In One Place
-    <span></span>
-</div>
-
+      <p class="footer-quote"><span>Everything You Need, In One Place</span></p>
+    </section>
+  </main>
 </body>
 </html>
