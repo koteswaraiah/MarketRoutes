@@ -213,21 +213,23 @@ a {
   font-size: 0.92rem;
 }
 
-.ripeness-options {
+.ripeness-tabs {
   display: grid;
   width: min(100%, 1360px);
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0;
   margin: 0 auto 28px;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
   border: 1px solid #e8dfc7;
   border-radius: 14px;
   background: #fff;
 }
 
-.ripeness-option {
+.ripeness-tab {
   position: relative;
   display: flex;
+  min-width: 0;
   min-height: 92px;
   align-items: center;
   justify-content: center;
@@ -237,37 +239,32 @@ a {
   background: transparent;
   color: #30352d;
   cursor: pointer;
+  appearance: none;
+  font: inherit;
+  text-align: center;
   transition: background-color 180ms ease;
 }
 
-.ripeness-option + .ripeness-option {
+.ripeness-tab + .ripeness-tab {
   border-left: 1px solid #e8dfc7;
 }
 
-.ripeness-option:hover {
+.ripeness-tab:hover {
   background: #fbfcf8;
 }
 
-.ripeness-option:has(input:checked) {
+.ripeness-tab[aria-selected="true"] {
   background: #f5faef;
+  box-shadow: inset 0 0 0 2px var(--leaf);
+  color: var(--leaf-dark);
+  font-weight: 700;
 }
 
-.ripeness-option:focus-within {
+.ripeness-tab:focus-visible {
   box-shadow: inset 0 0 0 3px #284b25;
 }
 
-.ripeness-option input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  clip-path: inset(50%);
-}
-
-.ripeness-option-label {
-  text-align: center;
+.ripeness-tab-label {
   font-size: 0.92rem;
   line-height: 1.4;
 }
@@ -647,22 +644,9 @@ a {
 }
 
 @media (max-width: 900px) {
-  .ripeness-options {
-    max-width: 680px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .ripeness-tabs {
+    max-width: 100%;
     margin-bottom: 22px;
-  }
-
-  .ripeness-option + .ripeness-option {
-    border-left: 0;
-  }
-
-  .ripeness-option:nth-child(2n) {
-    border-left: 1px solid #e8dfc7;
-  }
-
-  .ripeness-option:nth-child(n + 3) {
-    border-top: 1px solid #e8dfc7;
   }
 
   .product-grid {
@@ -671,14 +655,16 @@ a {
     gap: 18px;
   }
 
+  .product-art {
+    min-height: 190px;
+  }
+}
+
+@media (min-width: 621px) and (max-width: 900px) {
   .product-grid:not(.product-grid--two) .product-card:last-child {
     grid-column: 1 / -1;
     width: calc(50% - 9px);
     justify-self: center;
-  }
-
-  .product-art {
-    min-height: 190px;
   }
 }
 
@@ -705,6 +691,10 @@ a {
     margin: 0 auto;
   }
 
+  .ripeness-tabs {
+    grid-template-columns: repeat(4, minmax(132px, 1fr));
+  }
+
   .benefit-list li {
     min-height: 48px;
     justify-content: flex-start;
@@ -728,9 +718,10 @@ a {
     gap: 17px;
   }
 
-  .product-card:last-child {
+  .product-grid:not(.product-grid--two) .product-card:last-child {
     width: auto;
     grid-column: auto;
+    justify-self: stretch;
   }
 
   .product-art {
