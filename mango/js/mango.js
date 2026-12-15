@@ -50,6 +50,7 @@ const updateProductsForRipeness = (tabToSelect) => {
     tab.tabIndex = isSelected ? 0 : -1;
   });
   productGrid.setAttribute("aria-labelledby", selectedTab.id);
+  productGrid.dataset.ripeness = selectedTab.dataset.ripeness;
   productCards.forEach((card) => {
     card.hidden = showFamilyAndPremium && card.dataset.name === "Value Box";
   });

@@ -354,6 +354,22 @@ a {
   transform: translateY(-3px) scale(1.035);
 }
 
+.mango-fruit {
+  transition: filter 220ms ease;
+}
+
+.product-grid[data-ripeness="Semi-Ripened"] .mango-fruit {
+  filter: hue-rotate(15deg) saturate(0.9);
+}
+
+.product-grid[data-ripeness="Not Ripened"] .mango-fruit {
+  filter: hue-rotate(62deg) saturate(0.78) brightness(0.88);
+}
+
+.product-grid[data-ripeness="Half Semi-Ripened, Half Fully Ripened"] .mango-fruit-semi {
+  filter: hue-rotate(15deg) saturate(0.9);
+}
+
 .harvest-badge,
 .weight-badge {
   position: absolute;
