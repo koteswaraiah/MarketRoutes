@@ -655,14 +655,16 @@ a {
     gap: 18px;
   }
 
+  .product-art {
+    min-height: 190px;
+  }
+}
+
+@media (min-width: 621px) and (max-width: 900px) {
   .product-grid:not(.product-grid--two) .product-card:last-child {
     grid-column: 1 / -1;
     width: calc(50% - 9px);
     justify-self: center;
-  }
-
-  .product-art {
-    min-height: 190px;
   }
 }
 
@@ -716,9 +718,10 @@ a {
     gap: 17px;
   }
 
-  .product-card:last-child {
+  .product-grid:not(.product-grid--two) .product-card:last-child {
     width: auto;
     grid-column: auto;
+    justify-self: stretch;
   }
 
   .product-art {
