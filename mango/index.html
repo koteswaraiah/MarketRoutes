@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#fffaf0">
   <meta name="description" content="Order naturally ripened, handpicked mangoes delivered fresh from our orchard.">
   <title>Farm Fresh Mangoes | Market Routes</title>
-  <link rel="stylesheet" href="css/mango.css">
-  <script src="js/mango.js" defer></script>
+  <link rel="stylesheet" href="css/mango.css?v=20261215-tabs">
+  <script src="js/mango.js?v=20261215-tabs" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -42,26 +42,22 @@
         <p>Orchard-fresh goodness, packed for every kind of sharing.</p>
       </div>
 
-      <div class="ripeness-options" role="radiogroup" aria-label="Choose mango ripeness">
-        <label class="ripeness-option">
-          <input type="radio" name="ripeness" value="Fully Ripened" checked>
-          <span class="ripeness-option-label">Fully Ripened</span>
-        </label>
-        <label class="ripeness-option">
-          <input type="radio" name="ripeness" value="Semi-Ripened">
-          <span class="ripeness-option-label">Semi-Ripened</span>
-        </label>
-        <label class="ripeness-option">
-          <input type="radio" name="ripeness" value="Not Ripened">
-          <span class="ripeness-option-label">Not Ripened</span>
-        </label>
-        <label class="ripeness-option">
-          <input type="radio" name="ripeness" value="Half Semi-Ripened, Half Fully Ripened">
-          <span class="ripeness-option-label">Half Semi-Ripened, Half Fully Ripened</span>
-        </label>
+      <div class="ripeness-tabs" role="tablist" aria-label="Choose mango ripeness" aria-orientation="horizontal">
+        <button class="ripeness-tab" id="fully-ripened-tab" type="button" role="tab" aria-selected="true" aria-controls="product-grid" tabindex="0" data-ripeness="Fully Ripened">
+          <span class="ripeness-tab-label">Fully Ripened</span>
+        </button>
+        <button class="ripeness-tab" id="semi-ripened-tab" type="button" role="tab" aria-selected="false" aria-controls="product-grid" tabindex="-1" data-ripeness="Semi-Ripened">
+          <span class="ripeness-tab-label">Semi-Ripened</span>
+        </button>
+        <button class="ripeness-tab" id="not-ripened-tab" type="button" role="tab" aria-selected="false" aria-controls="product-grid" tabindex="-1" data-ripeness="Not Ripened">
+          <span class="ripeness-tab-label">Not Ripened</span>
+        </button>
+        <button class="ripeness-tab" id="mixed-ripeness-tab" type="button" role="tab" aria-selected="false" aria-controls="product-grid" tabindex="-1" data-ripeness="Half Semi-Ripened, Half Fully Ripened">
+          <span class="ripeness-tab-label">Half Semi-Ripened, Half Fully Ripened</span>
+        </button>
       </div>
 
-      <div class="product-grid">
+      <div class="product-grid" id="product-grid" role="tabpanel" tabindex="0" aria-labelledby="fully-ripened-tab">
         <article class="product-card" data-name="Family Box" data-weight="5 KG" data-price="499">
           <div class="product-art">
             <span class="harvest-badge">Fresh Harvest</span>
