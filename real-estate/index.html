@@ -72,7 +72,7 @@
         <div class="section-heading">
           <div>
             <h2 id="layout-heading">Interactive Property Layout</h2>
-            <p>Click a plot or flat to view its latest saved information.</p>
+            <p>Top-view demonstration master plan. This layout is not an officially approved plan.</p>
           </div>
           <div class="project-meta" aria-label="Property layout status legend">
             <span class="pill">Green: Available</span>
@@ -80,7 +80,17 @@
             <span class="pill">Orange: Reserved</span>
           </div>
         </div>
-        <div class="layout-grid" id="layout-grid"></div>
+        <div class="layout-toolbar" aria-label="Property layout zoom controls">
+          <button class="outline-button" id="zoom-out" type="button" aria-label="Zoom out">−</button>
+          <button class="outline-button" id="zoom-reset" type="button">Reset</button>
+          <button class="outline-button" id="zoom-in" type="button" aria-label="Zoom in">+</button>
+          <span id="zoom-level" aria-live="polite">100%</span>
+        </div>
+        <div class="layout-viewport" id="layout-viewport">
+          <div class="layout-grid" id="layout-grid" aria-label="Interactive property master plan"></div>
+        </div>
+        <div class="layout-summary" id="layout-summary" aria-label="Availability summary"></div>
+        <div class="layout-land-metrics" id="layout-land-metrics" aria-label="Master plan land allocation"></div>
       </section>
 
       <section class="section" id="details-section" aria-labelledby="details-heading" hidden>

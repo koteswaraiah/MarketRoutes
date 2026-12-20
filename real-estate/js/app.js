@@ -18,6 +18,13 @@ const detailsSection = document.querySelector("#details-section");
 const landSection = document.querySelector("#land-section");
 const progressSection = document.querySelector("#progress-section");
 const layoutGrid = document.querySelector("#layout-grid");
+const layoutViewport = document.querySelector("#layout-viewport");
+const layoutSummary = document.querySelector("#layout-summary");
+const layoutLandMetrics = document.querySelector("#layout-land-metrics");
+const zoomOutButton = document.querySelector("#zoom-out");
+const zoomResetButton = document.querySelector("#zoom-reset");
+const zoomInButton = document.querySelector("#zoom-in");
+const zoomLevel = document.querySelector("#zoom-level");
 const propertyDetails = document.querySelector("#property-details");
 const propertyImage = document.querySelector("#property-image");
 const detailsSubtitle = document.querySelector("#details-subtitle");
@@ -36,6 +43,13 @@ if (
   !(landSection instanceof HTMLElement) ||
   !(progressSection instanceof HTMLElement) ||
   !(layoutGrid instanceof HTMLElement) ||
+  !(layoutViewport instanceof HTMLElement) ||
+  !(layoutSummary instanceof HTMLElement) ||
+  !(layoutLandMetrics instanceof HTMLElement) ||
+  !(zoomOutButton instanceof HTMLButtonElement) ||
+  !(zoomResetButton instanceof HTMLButtonElement) ||
+  !(zoomInButton instanceof HTMLButtonElement) ||
+  !(zoomLevel instanceof HTMLElement) ||
   !(propertyDetails instanceof HTMLElement) ||
   !(propertyImage instanceof HTMLImageElement) ||
   !(detailsSubtitle instanceof HTMLElement) ||
@@ -58,7 +72,81 @@ const escapeHtml = (value) =>
 
 const getVillage = (villageId) => data.villages.find((village) => village.id === villageId);
 const getProject = (projectId) => data.projects.find((project) => project.id === projectId);
-const getUnit = (project, unitId) => project.units.find((unit) => unit.id === unitId);
+
+const masterPlanConfig = {
+  totalLandCents: 100,
+  roadAreaCents: 15,
+  roadWidthPercent: 15,
+  commonAreaCents: 5,
+  unitCount: 12,
+  unitsPerSide: 6,
+  baseBuiltUpSqFt: 900,
+  basePricePerCent: 120000
+};
+
+const getMasterPlanMetrics = () => {
+  const { totalLandCents, roadAreaCents, commonAreaCents } = masterPlanConfig;
+  if (roadAreaCents + commonAreaCents > totalLandCents) {
+    throw new Error("The configured road and common area exceed the project land.");
+  }
+
+  const residentialAreaCents = totalLandCents - roadAreaCents - commonAreaCents;
+  const leftResidentialAreaCents = residentialAreaCents / 2;
+  const rightResidentialAreaCents = residentialAreaCents / 2;
+  const unitAreaCents = residentialAreaCents / masterPlanConfig.unitCount;
+
+  return {
+    totalLandCents,
+    roadAreaCents,
+    commonAreaCents,
+    residentialAreaCents,
+    leftResidentialAreaCents,
+    rightResidentialAreaCents,
+    unitAreaCents,
+    totalAllocatedCents: roadAreaCents + commonAreaCents + residentialAreaCents,
+    unallocatedCents: totalLandCents - roadAreaCents - commonAreaCents - residentialAreaCents
+  };
+};
+
+const getLayoutUnits = (project) => {
+  if (project.id !== "kothapalli-green-valley") {
+    return project.units;
+  }
+
+  const fallbackStatuses = [
+    "available",
+    "sold",
+    "available",
+    "reserved",
+    "available",
+    "available",
+    "available",
+    "sold",
+    "available",
+    "reserved",
+    "available",
+    "available"
+  ];
+  const metrics = getMasterPlanMetrics();
+
+  return Array.from({ length: masterPlanConfig.unitCount }, (_, index) => {
+    const sourceUnit = project.units[index];
+    const number = index + 1;
+    return {
+      id: `green-valley-flat-${number}`,
+      sourceUnitId: sourceUnit?.id || "",
+      number: `Flat ${number}`,
+      areaCents: metrics.unitAreaCents,
+      builtUpSqFt: sourceUnit?.builtUpSqFt || masterPlanConfig.baseBuiltUpSqFt + (index % 3) * 100,
+      pricePerCent: sourceUnit?.pricePerCent || masterPlanConfig.basePricePerCent,
+      status: sourceUnit?.status || fallbackStatuses[index],
+      image: sourceUnit?.image || ""
+    };
+  });
+};
+
+const getUnit = (project, unitId) =>
+  getLayoutUnits(project).find((unit) => unit.id === unitId);
 
 const setHidden = (element, hidden) => {
   element.hidden = hidden;
@@ -92,7 +180,7 @@ const renderProjectCards = () => {
   }
 
   projects.forEach((project) => {
-    const metrics = dataApi.unitMetrics(project);
+    const metrics = dataApi.unitMetrics({ units: getLayoutUnits(project) });
     const card = document.createElement("article");
     card.className = "project-card";
     card.innerHTML = `
@@ -123,7 +211,7 @@ const renderProjectCards = () => {
 };
 
 const renderDashboard = (project) => {
-  const metrics = dataApi.unitMetrics(project);
+  const metrics = dataApi.unitMetrics({ units: getLayoutUnits(project) });
   document.querySelector("#total-units").textContent = metrics.counts.total;
   document.querySelector("#sold-units").textContent = metrics.counts.sold;
   document.querySelector("#available-units").textContent = metrics.counts.available;
@@ -136,9 +224,103 @@ const renderDashboard = (project) => {
     `${dataApi.formatNumber(project.totalLandCents)} Cents / 1 Acre`;
 };
 
-const renderLayout = (project) => {
+const renderLayoutSummary = (units) => {
+  const metrics = dataApi.unitMetrics({ units });
+  const items = [
+    ["Total Flats", metrics.counts.total],
+    ["Sold Flats", metrics.counts.sold],
+    ["Available Flats", metrics.counts.available],
+    ["Reserved Flats", metrics.counts.reserved]
+  ];
+
+  layoutSummary.replaceChildren();
+  items.forEach(([label, value]) => {
+    const item = document.createElement("div");
+    item.className = "layout-summary-item";
+    item.innerHTML = `<span>${escapeHtml(label)}</span><strong>${value}</strong>`;
+    layoutSummary.append(item);
+  });
+};
+
+const renderLayoutLandMetrics = () => {
+  const metrics = getMasterPlanMetrics();
+  const items = [
+    ["Central Road Area", `${dataApi.formatNumber(metrics.roadAreaCents)} Cents`],
+    ["Other Common Area", `${dataApi.formatNumber(metrics.commonAreaCents)} Cents`],
+    ["Left Residential Area", `${dataApi.formatNumber(metrics.leftResidentialAreaCents)} Cents`],
+    ["Right Residential Area", `${dataApi.formatNumber(metrics.rightResidentialAreaCents)} Cents`],
+    ["Total Allocated Area", `${dataApi.formatNumber(metrics.totalAllocatedCents)} Cents`],
+    ["Unallocated Land", `${dataApi.formatNumber(metrics.unallocatedCents)} Cents`]
+  ];
+
+  layoutLandMetrics.replaceChildren();
+  items.forEach(([label, value]) => {
+    const item = document.createElement("div");
+    item.className = "layout-land-card";
+    item.innerHTML = `<span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong>`;
+    layoutLandMetrics.append(item);
+  });
+};
+
+const createLayoutUnit = (project, unit) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = `property-block ${unit.status}`;
+  button.dataset.unitId = unit.id;
+  button.setAttribute("aria-label", `${unit.number}, ${unit.status}`);
+  button.innerHTML = `
+    <strong>${escapeHtml(unit.number)}</strong>
+    <span>${dataApi.formatNumber(unit.areaCents)} Cents</span>
+    <span>${escapeHtml(unit.status)}</span>
+  `;
+  button.addEventListener("click", () => {
+    selectedUnitId = unit.id;
+    renderPropertyDetails(project, unit);
+  });
+  return button;
+};
+
+const renderMasterPlan = (project, units) => {
+  const metrics = getMasterPlanMetrics();
+  layoutGrid.className = "layout-grid master-plan";
+  layoutGrid.style.setProperty("--road-width", `${masterPlanConfig.roadWidthPercent}%`);
   layoutGrid.replaceChildren();
-  project.units.forEach((unit) => {
+
+  const leftSide = document.createElement("div");
+  leftSide.className = "residential-section residential-section-left";
+  const rightSide = document.createElement("div");
+  rightSide.className = "residential-section residential-section-right";
+
+  const leftUnits = units.slice(0, masterPlanConfig.unitsPerSide);
+  const rightUnits = units.slice(masterPlanConfig.unitsPerSide);
+
+  leftUnits.forEach((unit) => leftSide.append(createLayoutUnit(project, unit)));
+  rightUnits.forEach((unit) => rightSide.append(createLayoutUnit(project, unit)));
+
+  const road = document.createElement("div");
+  road.className = "central-road";
+  road.innerHTML = `
+    <span class="road-name">Main Road</span>
+    <span class="road-area">${dataApi.formatNumber(metrics.roadAreaCents)} Cents</span>
+    <span class="road-entrance">Entrance</span>
+  `;
+
+  const leftLandscape = document.createElement("span");
+  leftLandscape.className = "landscape-area landscape-left";
+  leftLandscape.setAttribute("aria-hidden", "true");
+  const rightLandscape = document.createElement("span");
+  rightLandscape.className = "landscape-area landscape-right";
+  rightLandscape.setAttribute("aria-hidden", "true");
+
+  layoutGrid.append(leftSide, road, rightSide, leftLandscape, rightLandscape);
+};
+
+const renderLegacyLayout = (project, units) => {
+  layoutGrid.className = "layout-grid";
+  layoutGrid.style.width = "";
+  layoutGrid.style.height = "";
+  layoutGrid.replaceChildren();
+  units.forEach((unit) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = `property-unit ${unit.status}`;
@@ -156,12 +338,62 @@ const renderLayout = (project) => {
   });
 };
 
+const applyLayoutZoom = () => {
+  const zoomLevels = [0.75, 1, 1.25, 1.5];
+  const currentZoom = Number(layoutGrid.dataset.zoom || "1");
+  const zoomIndex = zoomLevels.indexOf(currentZoom);
+  const safeIndex = zoomIndex === -1 ? 1 : zoomIndex;
+  const zoom = zoomLevels[safeIndex];
+  layoutGrid.dataset.zoom = String(zoom);
+  layoutGrid.style.width = `${900 * zoom}px`;
+  layoutGrid.style.height = `${650 * zoom}px`;
+  zoomLevel.textContent = `${Math.round(zoom * 100)}%`;
+  zoomOutButton.disabled = safeIndex === 0;
+  zoomInButton.disabled = safeIndex === zoomLevels.length - 1;
+};
+
+const renderLayout = (project) => {
+  const units = getLayoutUnits(project);
+  renderLayoutSummary(units);
+
+  if (project.id === "kothapalli-green-valley") {
+    layoutViewport.hidden = false;
+    zoomOutButton.closest(".layout-toolbar").hidden = false;
+    renderMasterPlan(project, units);
+    renderLayoutLandMetrics();
+    layoutGrid.dataset.zoom = "1";
+    applyLayoutZoom();
+  } else {
+    zoomOutButton.closest(".layout-toolbar").hidden = true;
+    layoutLandMetrics.replaceChildren();
+    renderLegacyLayout(project, units);
+  }
+};
+
+zoomOutButton.addEventListener("click", () => {
+  const zoom = Number(layoutGrid.dataset.zoom || "1");
+  layoutGrid.dataset.zoom = String(Math.max(0.75, zoom - 0.25));
+  applyLayoutZoom();
+});
+
+zoomResetButton.addEventListener("click", () => {
+  layoutGrid.dataset.zoom = "1";
+  applyLayoutZoom();
+});
+
+zoomInButton.addEventListener("click", () => {
+  const zoom = Number(layoutGrid.dataset.zoom || "1");
+  layoutGrid.dataset.zoom = String(Math.min(1.5, zoom + 0.25));
+  applyLayoutZoom();
+});
+
 const renderPropertyDetails = (project, unit) => {
   const village = getVillage(project.villageId);
   const areaSqFt = (Number(unit.areaCents) || 0) * dataApi.CENTS_TO_SQUARE_FEET;
   const statusLabel = unit.status.charAt(0).toUpperCase() + unit.status.slice(1);
   const progress = dataApi.projectProgress(project);
-  const isApartment = project.propertyType === "apartment";
+  const isApartment =
+    project.propertyType === "apartment" || project.id === "kothapalli-green-valley";
 
   detailsSubtitle.textContent = `${unit.number} · ${statusLabel}`;
   propertyImage.src = unit.image || "images/property-placeholder.svg";
