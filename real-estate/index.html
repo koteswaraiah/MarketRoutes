@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7417e8">
+  <meta name="description" content="Explore demonstration real estate projects from Market Routes.">
+  <title>Real Estate | Market Routes</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/properties.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Market Routes home">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-name">Market Routes <small>Real Estate</small></span>
+    </a>
+    <div class="header-actions">
+      <a class="header-link" href="../index.html">Back to Home</a>
+      <a class="header-link" href="admin/index.html">Admin Demo</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-inner">
+        <p class="eyebrow">Market Routes Property Module</p>
+        <h1 id="page-title">Real Estate Projects</h1>
+        <p>Explore village-specific residential plots and apartment flats with configurable project data.</p>
+      </div>
+    </section>
+
+    <div class="demo-notice" role="note">
+      <strong>Demonstration Data:</strong>
+      <span>This GitHub Pages version uses browser-local demo data. Availability is synchronized only between browser tabs on this device and does not represent live customer transactions. A backend database and authenticated administrator are required for real-time production use.</span>
+    </div>
+
+    <div class="main-content">
+      <section class="section" aria-labelledby="projects-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="projects-heading">Real Estate Projects in <span id="selected-village-name">Kothapalli</span></h2>
+            <p>Select a village to see its available real estate development projects.</p>
+          </div>
+          <label class="village-control" for="village-select">
+            Selected Village
+            <select id="village-select"></select>
+          </label>
+        </div>
+        <div class="project-list" id="project-list"></div>
+      </section>
+
+      <section class="section" id="dashboard-section" aria-labelledby="dashboard-heading" hidden>
+        <div class="section-heading">
+          <div>
+            <h2 id="dashboard-heading">Project Dashboard</h2>
+            <p id="dashboard-project-name"></p>
+          </div>
+        </div>
+        <div class="dashboard-grid" aria-label="Property unit dashboard">
+          <article class="dashboard-card dashboard-total"><span>Total Units</span><strong id="total-units">0</strong></article>
+          <article class="dashboard-card dashboard-sold"><span>Sold Units</span><strong id="sold-units">0</strong></article>
+          <article class="dashboard-card dashboard-available"><span>Available Units</span><strong id="available-units">0</strong></article>
+          <article class="dashboard-card dashboard-reserved"><span>Reserved Units</span><strong id="reserved-units">0</strong></article>
+        </div>
+
+        <div class="project-summary">
+          <div class="summary-item"><span>Village</span><strong id="summary-village"></strong></div>
+          <div class="summary-item"><span>Property Type</span><strong id="summary-type"></strong></div>
+          <div class="summary-item"><span>Total Land</span><strong id="summary-land"></strong></div>
+        </div>
+      </section>
+
+      <section class="section" id="layout-section" aria-labelledby="layout-heading" hidden>
+        <div class="section-heading">
+          <div>
+            <h2 id="layout-heading">Interactive Property Layout</h2>
+            <p>Click a plot or flat to view its latest saved information.</p>
+          </div>
+          <div class="project-meta" aria-label="Property layout status legend">
+            <span class="pill">Green: Available</span>
+            <span class="pill">Red: Sold</span>
+            <span class="pill">Orange: Reserved</span>
+          </div>
+        </div>
+        <div class="layout-grid" id="layout-grid"></div>
+      </section>
+
+      <section class="section" id="details-section" aria-labelledby="details-heading" hidden>
+        <div class="section-heading">
+          <div>
+            <h2 id="details-heading">Property Details</h2>
+            <p id="details-subtitle">Select a property from the layout.</p>
+          </div>
+        </div>
+        <div class="details-grid">
+          <img class="property-image" id="property-image" src="images/property-placeholder.svg" alt="Selected property">
+          <div>
+            <dl class="detail-list" id="property-details"></dl>
+            <div class="form-actions">
+              <button class="primary-button" id="enquire-button" type="button">Enquire Now</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="land-section" aria-labelledby="land-heading" hidden>
+        <div class="section-heading">
+          <div>
+            <h2 id="land-heading">Land Area Calculation</h2>
+            <p>1 Acre = 100 Cents · 1 Cent = 435.6 Square Feet</p>
+          </div>
+        </div>
+        <div class="land-grid" id="land-metrics"></div>
+        <p id="land-warning" class="form-message" role="status"></p>
+      </section>
+
+      <section class="section" id="progress-section" aria-labelledby="progress-heading" hidden>
+        <div class="section-heading">
+          <div>
+            <h2 id="progress-heading">Project Development Progress</h2>
+            <p>Saved demonstration stage progress. It does not increase automatically with elapsed time.</p>
+          </div>
+        </div>
+        <div class="progress-list" id="progress-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="call-notice" id="enquiry-dialog" aria-labelledby="enquiry-heading">
+    <button class="dialog-close" id="dialog-close" type="button" aria-label="Close enquiry form">×</button>
+    <div class="dialog-content">
+      <h2 id="enquiry-heading">Enquire About a Property</h2>
+      <p>Submit your details for the demonstration enquiry list.</p>
+      <form id="enquiry-form">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="customer-name">Customer Name</label>
+            <input id="customer-name" name="customerName" required>
+          </div>
+          <div class="form-field">
+            <label for="mobile-number">Mobile Number</label>
+            <input id="mobile-number" name="mobileNumber" inputmode="tel" pattern="[0-9+ -]{10,15}" required>
+          </div>
+          <div class="form-field">
+            <label for="selected-village">Selected Village</label>
+            <input id="selected-village" name="village" readonly>
+          </div>
+          <div class="form-field">
+            <label for="selected-project">Selected Project</label>
+            <input id="selected-project" name="project" readonly>
+          </div>
+          <div class="form-field full">
+            <label for="selected-unit">Selected Plot / Flat</label>
+            <input id="selected-unit" name="unit" readonly>
+          </div>
+          <div class="form-field full">
+            <label for="enquiry-message">Message</label>
+            <textarea id="enquiry-message" name="message" placeholder="Tell us how we can help."></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="primary-button" type="submit">Submit Enquiry</button>
+        </div>
+        <p class="form-message" id="enquiry-message-status" role="status"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <span>Market Routes · Real Estate Module</span>
+    <a href="../index.html">Return to Market Routes</a>
+  </footer>
+</body>
+</html>
