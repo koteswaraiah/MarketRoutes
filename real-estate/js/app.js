@@ -163,7 +163,11 @@ const selectedVillageId = () => {
 const renderProjectCards = () => {
   const selectedVillage = getVillage(selectedVillageId());
   villageName.textContent = selectedVillage?.name || "";
-  const projects = data.projects.filter((project) => project.villageId === selectedVillageId());
+  const projects = data.projects.filter(
+    (project) =>
+      project.villageId === selectedVillageId() &&
+      project.id !== "kothapalli-sky-residences"
+  );
   projectList.replaceChildren();
 
   if (projects.length === 0) {
