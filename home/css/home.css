@@ -388,7 +388,7 @@ a {
   left: 50%;
 }
 
-.petal-electronics {
+.petal-real-estate {
   --petal-color: #ffb82e;
   --petal-light: #ffe4a3;
   --petal-deep: #ff8816;
@@ -611,7 +611,7 @@ a {
     grid-row: 2;
   }
 
-  .petal-electronics {
+  .petal-real-estate {
     grid-column: 2;
     grid-row: 2;
   }

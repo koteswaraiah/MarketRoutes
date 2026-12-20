@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7417e8">
+  <title>Real Estate Admin Demo | Market Routes</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/properties.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Real Estate customer page">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-name">Market Routes <small>Real Estate Admin Demo</small></span>
+    </a>
+    <div class="header-actions">
+      <a class="header-link" href="../index.html">Customer Page</a>
+      <a class="header-link" href="../../index.html">Homepage</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="admin-title">
+      <div class="hero-inner">
+        <p class="eyebrow">Administrator Interface</p>
+        <h1 id="admin-title">Real Estate Demo Dashboard</h1>
+        <p>Configure villages, projects, units, prices, areas, availability, images and saved development progress.</p>
+      </div>
+    </section>
+
+    <div class="demo-notice" role="note">
+      <strong>Demonstration Admin:</strong>
+      <span>This interface uses browser-local demo data only. Administrative actions are not protected by backend authentication. Integrate a database and authenticated server API before production use.</span>
+    </div>
+
+    <div class="main-content">
+      <section class="section" aria-labelledby="add-village-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="add-village-heading">Add Village</h2>
+            <p>Village identifiers are used to filter project data.</p>
+          </div>
+        </div>
+        <form id="add-village-form" class="form-grid">
+          <div class="form-field">
+            <label for="village-name">Village Name</label>
+            <input id="village-name" name="villageName" required>
+          </div>
+          <div class="form-field">
+            <label for="village-id">Village Identifier</label>
+            <input id="village-id" name="villageId" pattern="[a-z0-9-]+" placeholder="example-village" required>
+          </div>
+          <div class="form-actions full">
+            <button class="primary-button" type="submit">Add Village</button>
+          </div>
+        </form>
+        <p id="village-message" class="form-message" role="status"></p>
+      </section>
+
+      <section class="section" aria-labelledby="add-project-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="add-project-heading">Add Real Estate Project</h2>
+            <p>A project can contain residential plots or apartment flats.</p>
+          </div>
+        </div>
+        <form id="add-project-form" class="form-grid">
+          <div class="form-field">
+            <label for="project-village">Village</label>
+            <select id="project-village" name="villageId" required></select>
+          </div>
+          <div class="form-field">
+            <label for="project-name">Project Name</label>
+            <input id="project-name" name="projectName" required>
+          </div>
+          <div class="form-field">
+            <label for="project-type">Property Type</label>
+            <select id="project-type" name="propertyType" required>
+              <option value="residential">Residential Plots</option>
+              <option value="apartment">Apartment Flats</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="project-land">Total Land (Cents)</label>
+            <input id="project-land" name="totalLandCents" type="number" min="1" value="100" required>
+          </div>
+          <div class="form-field full">
+            <label for="project-description">Project Description</label>
+            <textarea id="project-description" name="description"></textarea>
+          </div>
+          <div class="form-actions full">
+            <button class="primary-button" type="submit">Add Project</button>
+          </div>
+        </form>
+        <p id="project-message" class="form-message" role="status"></p>
+      </section>
+
+      <section class="section" aria-labelledby="add-unit-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="add-unit-heading">Add Plot or Flat</h2>
+            <p>Unit land areas are checked against the project land total.</p>
+          </div>
+        </div>
+        <form id="add-unit-form" class="form-grid">
+          <div class="form-field">
+            <label for="unit-project">Project</label>
+            <select id="unit-project" name="projectId" required></select>
+          </div>
+          <div class="form-field">
+            <label for="unit-number">Plot / Flat Number</label>
+            <input id="unit-number" name="unitNumber" required>
+          </div>
+          <div class="form-field">
+            <label for="unit-area">Land Share (Cents)</label>
+            <input id="unit-area" name="areaCents" type="number" min="0.01" step="0.01" required>
+          </div>
+          <div class="form-field">
+            <label for="unit-built-area">Built-up Area (Sq Ft)</label>
+            <input id="unit-built-area" name="builtUpSqFt" type="number" min="1" placeholder="For apartments">
+          </div>
+          <div class="form-field">
+            <label for="unit-price">Price per Cent (₹)</label>
+            <input id="unit-price" name="pricePerCent" type="number" min="1" required>
+          </div>
+          <div class="form-field">
+            <label for="unit-status">Availability Status</label>
+            <select id="unit-status" name="status">
+              <option value="available">Available</option>
+              <option value="sold">Sold</option>
+              <option value="reserved">Reserved</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label for="unit-image">Property Image</label>
+            <input id="unit-image" name="image" type="file" accept="image/*">
+          </div>
+          <div class="form-actions full">
+            <button class="primary-button" type="submit">Add Unit</button>
+          </div>
+        </form>
+        <p id="unit-message" class="form-message" role="status"></p>
+      </section>
+
+      <section class="section" aria-labelledby="manage-units-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="manage-units-heading">Manage Units</h2>
+            <p>Update price, area, status and saved availability.</p>
+          </div>
+          <label class="village-control" for="manage-project">
+            Project
+            <select id="manage-project"></select>
+          </label>
+        </div>
+        <div id="unit-editor"></div>
+        <p id="manage-message" class="form-message" role="status"></p>
+      </section>
+
+      <section class="section" aria-labelledby="progress-admin-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="progress-admin-heading">Update Development Progress</h2>
+            <p>Enter saved stage percentages from 0 to 100.</p>
+          </div>
+        </div>
+        <form id="progress-form" class="form-grid">
+          <div id="progress-fields" class="form-grid full"></div>
+          <div class="form-actions full">
+            <button class="primary-button" type="submit">Save Progress</button>
+          </div>
+        </form>
+        <p id="progress-message" class="form-message" role="status"></p>
+      </section>
+
+      <section class="section" aria-labelledby="enquiries-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="enquiries-heading">Customer Enquiries</h2>
+            <p>Saved demonstration enquiries from this browser.</p>
+          </div>
+        </div>
+        <div id="enquiry-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>Market Routes · Demonstration Admin</span>
+    <a href="../index.html">View Customer Page</a>
+  </footer>
+</body>
+</html>

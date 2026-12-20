@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title">
+  <title id="title">Real estate property placeholder</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f3edf9"/>
+      <stop offset="1" stop-color="#ddd3ea"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <path d="M172 330 400 120l228 210v96H172Z" fill="#fff" opacity=".92"/>
+  <path d="m136 340 264-248 264 248" fill="none" stroke="#7417e8" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="356" y="300" width="88" height="126" rx="8" fill="#7417e8" opacity=".8"/>
+  <rect x="220" y="300" width="92" height="80" rx="8" fill="#9a55ed" opacity=".55"/>
+  <rect x="488" y="300" width="92" height="80" rx="8" fill="#9a55ed" opacity=".55"/>
+</svg>
