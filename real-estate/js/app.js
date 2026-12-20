@@ -10,7 +10,6 @@ let data = dataApi.loadData();
 let selectedProjectId = "";
 let selectedUnitId = "";
 
-const villageSelect = document.querySelector("#village-select");
 const villageName = document.querySelector("#selected-village-name");
 const projectList = document.querySelector("#project-list");
 const dashboardSection = document.querySelector("#dashboard-section");
@@ -29,7 +28,6 @@ const dialogClose = document.querySelector("#dialog-close");
 const enquiryStatus = document.querySelector("#enquiry-message-status");
 
 if (
-  !(villageSelect instanceof HTMLSelectElement) ||
   !(villageName instanceof HTMLElement) ||
   !(projectList instanceof HTMLElement) ||
   !(dashboardSection instanceof HTMLElement) ||
@@ -66,27 +64,18 @@ const setHidden = (element, hidden) => {
   element.hidden = hidden;
 };
 
-const populateVillageSelect = () => {
-  villageSelect.replaceChildren();
-  data.villages.forEach((village) => {
-    const option = document.createElement("option");
-    option.value = village.id;
-    option.textContent = village.name;
-    villageSelect.append(option);
-  });
-
+const selectedVillageId = () => {
   const queryVillage = new URLSearchParams(window.location.search).get("city");
   if (queryVillage && data.villages.some((village) => village.id === queryVillage)) {
-    villageSelect.value = queryVillage;
-  } else if (!villageSelect.value) {
-    villageSelect.value = data.villages[0]?.id || "";
+    return queryVillage;
   }
+  return data.villages[0]?.id || "";
 };
 
 const renderProjectCards = () => {
-  const selectedVillage = getVillage(villageSelect.value);
+  const selectedVillage = getVillage(selectedVillageId());
   villageName.textContent = selectedVillage?.name || "";
-  const projects = data.projects.filter((project) => project.villageId === villageSelect.value);
+  const projects = data.projects.filter((project) => project.villageId === selectedVillageId());
   projectList.replaceChildren();
 
   if (projects.length === 0) {
@@ -262,15 +251,6 @@ const renderSelectedProject = () => {
   }
 };
 
-villageSelect.addEventListener("change", () => {
-  const query = new URL(window.location.href);
-  query.searchParams.set("city", villageSelect.value);
-  window.history.replaceState({}, "", query);
-  selectedProjectId = "";
-  selectedUnitId = "";
-  renderProjectCards();
-});
-
 enquireButton.addEventListener("click", () => {
   const project = getProject(selectedProjectId);
   const unit = project && getUnit(project, selectedUnitId);
@@ -305,10 +285,8 @@ enquiryForm.addEventListener("submit", (event) => {
 window.addEventListener("storage", (event) => {
   if (event.key === dataApi.STORAGE_KEY) {
     data = dataApi.loadData();
-    populateVillageSelect();
     renderProjectCards();
   }
 });
 
-populateVillageSelect();
 renderProjectCards();
