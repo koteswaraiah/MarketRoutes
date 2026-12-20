@@ -19,8 +19,6 @@ const landSection = document.querySelector("#land-section");
 const progressSection = document.querySelector("#progress-section");
 const layoutGrid = document.querySelector("#layout-grid");
 const layoutViewport = document.querySelector("#layout-viewport");
-const layoutSummary = document.querySelector("#layout-summary");
-const layoutLandMetrics = document.querySelector("#layout-land-metrics");
 const zoomOutButton = document.querySelector("#zoom-out");
 const zoomResetButton = document.querySelector("#zoom-reset");
 const zoomInButton = document.querySelector("#zoom-in");
@@ -44,8 +42,6 @@ if (
   !(progressSection instanceof HTMLElement) ||
   !(layoutGrid instanceof HTMLElement) ||
   !(layoutViewport instanceof HTMLElement) ||
-  !(layoutSummary instanceof HTMLElement) ||
-  !(layoutLandMetrics instanceof HTMLElement) ||
   !(zoomOutButton instanceof HTMLButtonElement) ||
   !(zoomResetButton instanceof HTMLButtonElement) ||
   !(zoomInButton instanceof HTMLButtonElement) ||
@@ -228,44 +224,6 @@ const renderDashboard = (project) => {
     `${dataApi.formatNumber(project.totalLandCents)} Cents / 1 Acre`;
 };
 
-const renderLayoutSummary = (units) => {
-  const metrics = dataApi.unitMetrics({ units });
-  const items = [
-    ["Total Flats", metrics.counts.total],
-    ["Sold Flats", metrics.counts.sold],
-    ["Available Flats", metrics.counts.available],
-    ["Reserved Flats", metrics.counts.reserved]
-  ];
-
-  layoutSummary.replaceChildren();
-  items.forEach(([label, value]) => {
-    const item = document.createElement("div");
-    item.className = "layout-summary-item";
-    item.innerHTML = `<span>${escapeHtml(label)}</span><strong>${value}</strong>`;
-    layoutSummary.append(item);
-  });
-};
-
-const renderLayoutLandMetrics = () => {
-  const metrics = getMasterPlanMetrics();
-  const items = [
-    ["Central Road Area", `${dataApi.formatNumber(metrics.roadAreaCents)} Cents`],
-    ["Other Common Area", `${dataApi.formatNumber(metrics.commonAreaCents)} Cents`],
-    ["Left Residential Area", `${dataApi.formatNumber(metrics.leftResidentialAreaCents)} Cents`],
-    ["Right Residential Area", `${dataApi.formatNumber(metrics.rightResidentialAreaCents)} Cents`],
-    ["Total Allocated Area", `${dataApi.formatNumber(metrics.totalAllocatedCents)} Cents`],
-    ["Unallocated Land", `${dataApi.formatNumber(metrics.unallocatedCents)} Cents`]
-  ];
-
-  layoutLandMetrics.replaceChildren();
-  items.forEach(([label, value]) => {
-    const item = document.createElement("div");
-    item.className = "layout-land-card";
-    item.innerHTML = `<span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong>`;
-    layoutLandMetrics.append(item);
-  });
-};
-
 const createLayoutUnit = (project, unit) => {
   const button = document.createElement("button");
   button.type = "button";
@@ -358,18 +316,15 @@ const applyLayoutZoom = () => {
 
 const renderLayout = (project) => {
   const units = getLayoutUnits(project);
-  renderLayoutSummary(units);
 
   if (project.id === "kothapalli-green-valley") {
     layoutViewport.hidden = false;
     zoomOutButton.closest(".layout-toolbar").hidden = false;
     renderMasterPlan(project, units);
-    renderLayoutLandMetrics();
     layoutGrid.dataset.zoom = "1";
     applyLayoutZoom();
   } else {
     zoomOutButton.closest(".layout-toolbar").hidden = true;
-    layoutLandMetrics.replaceChildren();
     renderLegacyLayout(project, units);
   }
 };

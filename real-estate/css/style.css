@@ -631,43 +631,6 @@ textarea {
   right: 14px;
 }
 
-.layout-summary {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 18px;
-}
-
-.layout-summary-item,
-.layout-land-card {
-  padding: 13px;
-  border: 1px solid #e2dbea;
-  border-radius: 11px;
-  background: #faf8fd;
-}
-
-.layout-summary-item span,
-.layout-land-card span {
-  display: block;
-  color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-
-.layout-summary-item strong,
-.layout-land-card strong {
-  display: block;
-  margin-top: 5px;
-  color: var(--ink);
-}
-
-.layout-land-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 12px;
-}
-
 .property-unit {
   display: grid;
   min-height: 112px;
@@ -1015,11 +978,6 @@ textarea {
 
   .layout-viewport {
     padding: 9px;
-  }
-
-  .layout-summary,
-  .layout-land-metrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .site-footer {
