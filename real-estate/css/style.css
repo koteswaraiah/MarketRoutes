@@ -907,6 +907,70 @@ textarea {
   backdrop-filter: blur(4px);
 }
 
+.navigation-dialog {
+  width: min(calc(100% - 32px), 430px);
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 26px 80px rgba(58, 35, 90, 0.32);
+}
+
+.navigation-dialog::backdrop {
+  background: rgba(29, 22, 44, 0.58);
+  backdrop-filter: blur(5px);
+}
+
+.navigation-dialog-content {
+  display: grid;
+  justify-items: center;
+  padding: 34px 30px 30px;
+  text-align: center;
+}
+
+.navigation-dialog-icon {
+  display: grid;
+  width: 66px;
+  aspect-ratio: 1;
+  place-items: center;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #eee8f6, #ded1f1);
+  color: var(--purple);
+}
+
+.navigation-dialog-icon svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.navigation-dialog-icon circle {
+  fill: #fff;
+}
+
+.navigation-dialog h2 {
+  margin: 0;
+  font-family: Manrope, sans-serif;
+  font-size: 1.35rem;
+  letter-spacing: -0.035em;
+}
+
+.navigation-dialog p {
+  margin: 12px 0 24px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.navigation-dialog .primary-button {
+  min-width: 122px;
+}
+
 .dialog-content {
   padding: 24px;
 }

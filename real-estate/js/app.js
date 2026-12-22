@@ -34,6 +34,8 @@ const enquiryDialog = document.querySelector("#enquiry-dialog");
 const enquiryForm = document.querySelector("#enquiry-form");
 const dialogClose = document.querySelector("#dialog-close");
 const enquiryStatus = document.querySelector("#enquiry-message-status");
+const navigationDialog = document.querySelector("#navigation-dialog");
+const navigationDialogClose = document.querySelector("#navigation-dialog-close");
 const isProjectPage = projectList === null;
 
 if (isProjectPage) {
@@ -69,7 +71,9 @@ if (isProjectPage) {
   !(enquiryDialog instanceof HTMLDialogElement) ||
   !(enquiryForm instanceof HTMLFormElement) ||
   !(dialogClose instanceof HTMLButtonElement) ||
-  !(enquiryStatus instanceof HTMLElement)
+  !(enquiryStatus instanceof HTMLElement) ||
+  !(navigationDialog instanceof HTMLDialogElement) ||
+  !(navigationDialogClose instanceof HTMLButtonElement)
 ) {
   throw new Error("The Real Estate project listing page is missing required elements.");
 }
@@ -172,6 +176,16 @@ const selectedVillageId = () => {
   return data.villages[0]?.id || "";
 };
 
+const isMobileDevice = () => {
+  const userAgentData = navigator.userAgentData;
+
+  if (userAgentData && typeof userAgentData.mobile === "boolean") {
+    return userAgentData.mobile;
+  }
+
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+};
+
 const renderProjectCards = () => {
   const selectedVillage = getVillage(selectedVillageId());
   villageName.textContent = selectedVillage?.name || "";
@@ -242,6 +256,15 @@ const renderProjectCards = () => {
       window.location.href = destination.href;
     });
   });
+
+  projectList.querySelectorAll(".project-location").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (!isMobileDevice()) {
+        event.preventDefault();
+        navigationDialog.showModal();
+      }
+    });
+  });
 };
 
 const renderDashboard = (project) => {
@@ -262,6 +285,12 @@ const renderDashboard = (project) => {
     projectSubtitle.textContent =
       `${getVillage(project.villageId)?.name || ""} · ${project.propertyType === "apartment" ? "Apartment Flats" : "Residential Plots"}`;
     backToProjects.href = `index.html?city=${encodeURIComponent(project.villageId)}`;
+  }
+
+  if (!isProjectPage) {
+    navigationDialogClose.addEventListener("click", () => {
+      navigationDialog.close();
+    });
   }
 };
 
