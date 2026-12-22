@@ -9,6 +9,7 @@ if (!dataApi) {
 let data = dataApi.loadData();
 let selectedProjectId = "";
 let selectedUnitId = "";
+const LAST_PAGE_KEY = "marketRoutesRealEstateLastPage";
 
 const villageName = document.querySelector("#selected-village-name");
 const projectList = document.querySelector("#project-list");
@@ -174,6 +175,41 @@ const selectedVillageId = () => {
     return queryVillage;
   }
   return data.villages[0]?.id || "";
+};
+
+const saveLastPage = () => {
+  if (isProjectPage) {
+    localStorage.setItem(LAST_PAGE_KEY, window.location.href);
+  } else {
+    const query = new URLSearchParams(window.location.search);
+    if (query.has("city")) {
+      localStorage.setItem(LAST_PAGE_KEY, window.location.href);
+    }
+  }
+};
+
+const restoreLastPage = () => {
+  const query = new URLSearchParams(window.location.search);
+  if (query.has("city") || query.has("project")) {
+    return;
+  }
+
+  const lastPage = localStorage.getItem(LAST_PAGE_KEY);
+  if (!lastPage) {
+    return;
+  }
+
+  try {
+    const destination = new URL(lastPage);
+    if (
+      destination.origin === window.location.origin &&
+      destination.pathname.includes("/real-estate/")
+    ) {
+      window.location.replace(destination.href);
+    }
+  } catch (error) {
+    console.error("Unable to restore the last Real Estate page.", error);
+  }
 };
 
 const isMobileDevice = () => {
@@ -566,5 +602,8 @@ if (isProjectPage) {
   selectedProjectId = requestedProject?.id || villageProject?.id || "";
   renderSelectedProject();
 } else {
+  restoreLastPage();
   renderProjectCards();
 }
+
+saveLastPage();
