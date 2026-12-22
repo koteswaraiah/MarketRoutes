@@ -17,6 +17,11 @@
         villageId: "kothapalli",
         propertyType: "residential",
         totalLandCents: 100,
+        tagline: "A Greener Tomorrow, A Better Living.",
+        location: {
+          label: "Kothapalli, Vizianagaram, Andhra Pradesh",
+          mapQuery: "Kothapalli Green Valley, Kothapalli, Vizianagaram, Andhra Pradesh"
+        },
         description: "A demonstration one-acre residential layout with configurable plot records.",
         allocations: {
           roads: 25,
@@ -48,6 +53,11 @@
         villageId: "kothapalli",
         propertyType: "residential",
         totalLandCents: 100,
+        tagline: "Green Spaces for a Modern Community.",
+        location: {
+          label: "Kothapalli, Vizianagaram, Andhra Pradesh",
+          mapQuery: "Kothapalli Palm Gardens, Kothapalli, Vizianagaram, Andhra Pradesh"
+        },
         description: "A demonstration residential community with configurable plot records.",
         allocations: {
           roads: 20,
@@ -79,6 +89,11 @@
         villageId: "kothapalli",
         propertyType: "residential",
         totalLandCents: 100,
+        tagline: "A Bright Beginning for Every Family.",
+        location: {
+          label: "Kothapalli, Vizianagaram, Andhra Pradesh",
+          mapQuery: "Kothapalli Sunrise Residency, Kothapalli, Vizianagaram, Andhra Pradesh"
+        },
         description: "A demonstration residential project with configurable plot records.",
         allocations: {
           roads: 22,
@@ -154,10 +169,25 @@
             (demoVillage) =>
               !parsed.villages.some((savedVillage) => savedVillage.id === demoVillage.id)
           );
+          const mergedProjects = parsed.projects.map((savedProject) => {
+            const demoProject = demoData.projects.find(
+              (candidate) => candidate.id === savedProject.id
+            );
+            if (!demoProject) {
+              return savedProject;
+            }
+
+            return {
+              ...demoProject,
+              ...savedProject,
+              tagline: savedProject.tagline || demoProject.tagline,
+              location: savedProject.location || demoProject.location
+            };
+          });
           const merged = {
             ...parsed,
             villages: [...parsed.villages, ...missingVillages],
-            projects: [...parsed.projects, ...missingProjects]
+            projects: [...mergedProjects, ...missingProjects]
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
           return merged;

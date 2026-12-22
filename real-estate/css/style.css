@@ -289,10 +289,77 @@ textarea {
   background: linear-gradient(145deg, #fff, #faf7ff);
 }
 
+.project-card-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.project-card-icon {
+  display: grid;
+  width: 43px;
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  background: #eee8f6;
+  color: var(--purple);
+}
+
+.project-card-icon svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
 .project-card h3 {
   margin: 0;
   color: var(--ink);
   font-family: Manrope, sans-serif;
+}
+
+.project-card .project-tagline {
+  margin-top: 3px;
+  color: #6b6380;
+  font-size: 0.85rem;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.project-location {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  color: #47405a;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.project-location:hover,
+.project-location:focus-visible {
+  color: var(--purple-dark);
+  text-decoration: underline;
+}
+
+.project-location svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: var(--purple);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.project-location svg circle {
+  fill: #fff;
 }
 
 .project-card p {

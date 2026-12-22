@@ -192,10 +192,35 @@ const renderProjectCards = () => {
 
   projects.forEach((project) => {
     const metrics = dataApi.unitMetrics({ units: getLayoutUnits(project) });
+    const locationLabel =
+      project.location?.label || `${selectedVillage?.name || ""}, Andhra Pradesh`;
+    const mapQuery =
+      project.location?.mapQuery || `${project.name}, ${locationLabel}`;
+    const mapUrl = new URL("https://www.google.com/maps/search/");
+    mapUrl.searchParams.set("api", "1");
+    mapUrl.searchParams.set("query", mapQuery);
     const card = document.createElement("article");
     card.className = "project-card";
     card.innerHTML = `
-      <h3>${escapeHtml(project.name)}</h3>
+      <div class="project-card-title">
+        <span class="project-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 10.8 12 3l9 7.8v8.7a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5Z"/>
+            <path d="M9 21v-6h6v6"/>
+          </svg>
+        </span>
+        <div>
+          <h3>${escapeHtml(project.name)}</h3>
+          <p class="project-tagline">${escapeHtml(project.tagline || "")}</p>
+        </div>
+      </div>
+      <a class="project-location" href="${escapeHtml(mapUrl.href)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHtml(project.name)} location in Google Maps">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"/>
+          <circle cx="12" cy="10" r="2.5"/>
+        </svg>
+        <span>${escapeHtml(locationLabel)}</span>
+      </a>
       <p>${escapeHtml(project.description || "")}</p>
       <div class="project-meta">
         <span class="pill">${project.propertyType === "apartment" ? "Apartment Flats" : "Residential Plots"}</span>
