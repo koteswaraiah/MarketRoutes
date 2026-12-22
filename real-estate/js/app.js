@@ -12,6 +12,9 @@ let selectedUnitId = "";
 
 const villageName = document.querySelector("#selected-village-name");
 const projectList = document.querySelector("#project-list");
+const projectTitle = document.querySelector("#project-title");
+const projectSubtitle = document.querySelector("#project-subtitle");
+const backToProjects = document.querySelector("#back-to-projects");
 const dashboardSection = document.querySelector("#dashboard-section");
 const layoutSection = document.querySelector("#layout-section");
 const detailsSection = document.querySelector("#details-section");
@@ -31,31 +34,48 @@ const enquiryDialog = document.querySelector("#enquiry-dialog");
 const enquiryForm = document.querySelector("#enquiry-form");
 const dialogClose = document.querySelector("#dialog-close");
 const enquiryStatus = document.querySelector("#enquiry-message-status");
+const navigationDialog = document.querySelector("#navigation-dialog");
+const navigationDialogClose = document.querySelector("#navigation-dialog-close");
+const isProjectPage = projectList === null;
 
-if (
+if (isProjectPage) {
+  if (
+    !(projectTitle instanceof HTMLElement) ||
+    !(projectSubtitle instanceof HTMLElement) ||
+    !(backToProjects instanceof HTMLAnchorElement) ||
+    !(dashboardSection instanceof HTMLElement) ||
+    !(layoutSection instanceof HTMLElement) ||
+    !(detailsSection instanceof HTMLElement) ||
+    !(landSection instanceof HTMLElement) ||
+    !(progressSection instanceof HTMLElement) ||
+    !(layoutGrid instanceof HTMLElement) ||
+    !(layoutViewport instanceof HTMLElement) ||
+    !(zoomOutButton instanceof HTMLButtonElement) ||
+    !(zoomResetButton instanceof HTMLButtonElement) ||
+    !(zoomInButton instanceof HTMLButtonElement) ||
+    !(zoomLevel instanceof HTMLElement) ||
+    !(propertyDetails instanceof HTMLElement) ||
+    !(propertyImage instanceof HTMLImageElement) ||
+    !(detailsSubtitle instanceof HTMLElement) ||
+    !(enquireButton instanceof HTMLButtonElement) ||
+    !(enquiryDialog instanceof HTMLDialogElement) ||
+    !(enquiryForm instanceof HTMLFormElement) ||
+    !(dialogClose instanceof HTMLButtonElement) ||
+    !(enquiryStatus instanceof HTMLElement)
+  ) {
+    throw new Error("The Real Estate project page is missing required elements.");
+  }
+} else if (
   !(villageName instanceof HTMLElement) ||
   !(projectList instanceof HTMLElement) ||
-  !(dashboardSection instanceof HTMLElement) ||
-  !(layoutSection instanceof HTMLElement) ||
-  !(detailsSection instanceof HTMLElement) ||
-  !(landSection instanceof HTMLElement) ||
-  !(progressSection instanceof HTMLElement) ||
-  !(layoutGrid instanceof HTMLElement) ||
-  !(layoutViewport instanceof HTMLElement) ||
-  !(zoomOutButton instanceof HTMLButtonElement) ||
-  !(zoomResetButton instanceof HTMLButtonElement) ||
-  !(zoomInButton instanceof HTMLButtonElement) ||
-  !(zoomLevel instanceof HTMLElement) ||
-  !(propertyDetails instanceof HTMLElement) ||
-  !(propertyImage instanceof HTMLImageElement) ||
-  !(detailsSubtitle instanceof HTMLElement) ||
-  !(enquireButton instanceof HTMLButtonElement) ||
   !(enquiryDialog instanceof HTMLDialogElement) ||
   !(enquiryForm instanceof HTMLFormElement) ||
   !(dialogClose instanceof HTMLButtonElement) ||
-  !(enquiryStatus instanceof HTMLElement)
+  !(enquiryStatus instanceof HTMLElement) ||
+  !(navigationDialog instanceof HTMLDialogElement) ||
+  !(navigationDialogClose instanceof HTMLButtonElement)
 ) {
-  throw new Error("The Real Estate customer page is missing required elements.");
+  throw new Error("The Real Estate project listing page is missing required elements.");
 }
 
 const escapeHtml = (value) =>
@@ -156,6 +176,16 @@ const selectedVillageId = () => {
   return data.villages[0]?.id || "";
 };
 
+const isMobileDevice = () => {
+  const userAgentData = navigator.userAgentData;
+
+  if (userAgentData && typeof userAgentData.mobile === "boolean") {
+    return userAgentData.mobile;
+  }
+
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+};
+
 const renderProjectCards = () => {
   const selectedVillage = getVillage(selectedVillageId());
   villageName.textContent = selectedVillage?.name || "";
@@ -171,20 +201,42 @@ const renderProjectCards = () => {
     empty.className = "empty-state";
     empty.textContent = "No real estate projects available in this village.";
     projectList.append(empty);
-    selectedProjectId = "";
-    selectedUnitId = "";
-    [dashboardSection, layoutSection, detailsSection, landSection, progressSection].forEach((section) =>
-      setHidden(section, true)
-    );
     return;
   }
 
   projects.forEach((project) => {
     const metrics = dataApi.unitMetrics({ units: getLayoutUnits(project) });
+    const locationLabel =
+      project.location?.label || `${selectedVillage?.name || ""}, Andhra Pradesh`;
+    const mapQuery =
+      project.location?.mapQuery || `${project.name}, ${locationLabel}`;
+    const mapUrl = new URL("https://www.google.com/maps/dir/");
+    mapUrl.searchParams.set("api", "1");
+    mapUrl.searchParams.set("origin", "My Location");
+    mapUrl.searchParams.set("destination", mapQuery);
+    mapUrl.searchParams.set("travelmode", "driving");
     const card = document.createElement("article");
     card.className = "project-card";
     card.innerHTML = `
-      <h3>${escapeHtml(project.name)}</h3>
+      <div class="project-card-title">
+        <span class="project-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 10.8 12 3l9 7.8v8.7a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5Z"/>
+            <path d="M9 21v-6h6v6"/>
+          </svg>
+        </span>
+        <div>
+          <h3>${escapeHtml(project.name)}</h3>
+          <p class="project-tagline">${escapeHtml(project.tagline || "")}</p>
+        </div>
+      </div>
+      <a class="project-location" href="${escapeHtml(mapUrl.href)}" target="_blank" rel="noopener noreferrer" aria-label="Get directions to ${escapeHtml(project.name)} in Google Maps">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"/>
+          <circle cx="12" cy="10" r="2.5"/>
+        </svg>
+        <span>${escapeHtml(locationLabel)}</span>
+      </a>
       <p>${escapeHtml(project.description || "")}</p>
       <div class="project-meta">
         <span class="pill">${project.propertyType === "apartment" ? "Apartment Flats" : "Residential Plots"}</span>
@@ -198,16 +250,21 @@ const renderProjectCards = () => {
 
   projectList.querySelectorAll("[data-project-id]").forEach((button) => {
     button.addEventListener("click", () => {
-      selectedProjectId = button.dataset.projectId;
-      selectedUnitId = "";
-      renderSelectedProject();
+      const destination = new URL("project.html", window.location.href);
+      destination.searchParams.set("city", selectedVillageId());
+      destination.searchParams.set("project", button.dataset.projectId);
+      window.location.href = destination.href;
     });
   });
 
-  if (!projects.some((project) => project.id === selectedProjectId)) {
-    selectedProjectId = projects[0].id;
-  }
-  renderSelectedProject();
+  projectList.querySelectorAll(".project-location").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (!isMobileDevice()) {
+        event.preventDefault();
+        navigationDialog.showModal();
+      }
+    });
+  });
 };
 
 const renderDashboard = (project) => {
@@ -222,6 +279,19 @@ const renderDashboard = (project) => {
     project.propertyType === "apartment" ? "Apartment Flats" : "Residential Plots";
   document.querySelector("#summary-land").textContent =
     `${dataApi.formatNumber(project.totalLandCents)} Cents / 1 Acre`;
+
+  if (isProjectPage) {
+    projectTitle.textContent = project.name;
+    projectSubtitle.textContent =
+      `${getVillage(project.villageId)?.name || ""} · ${project.propertyType === "apartment" ? "Apartment Flats" : "Residential Plots"}`;
+    backToProjects.href = `index.html?city=${encodeURIComponent(project.villageId)}`;
+  }
+
+  if (!isProjectPage) {
+    navigationDialogClose.addEventListener("click", () => {
+      navigationDialog.close();
+    });
+  }
 };
 
 const createLayoutUnit = (project, unit) => {
@@ -329,22 +399,24 @@ const renderLayout = (project) => {
   }
 };
 
-zoomOutButton.addEventListener("click", () => {
-  const zoom = Number(layoutGrid.dataset.zoom || "1");
-  layoutGrid.dataset.zoom = String(Math.max(0.75, zoom - 0.25));
-  applyLayoutZoom();
-});
+if (isProjectPage) {
+  zoomOutButton.addEventListener("click", () => {
+    const zoom = Number(layoutGrid.dataset.zoom || "1");
+    layoutGrid.dataset.zoom = String(Math.max(0.75, zoom - 0.25));
+    applyLayoutZoom();
+  });
 
-zoomResetButton.addEventListener("click", () => {
-  layoutGrid.dataset.zoom = "1";
-  applyLayoutZoom();
-});
+  zoomResetButton.addEventListener("click", () => {
+    layoutGrid.dataset.zoom = "1";
+    applyLayoutZoom();
+  });
 
-zoomInButton.addEventListener("click", () => {
-  const zoom = Number(layoutGrid.dataset.zoom || "1");
-  layoutGrid.dataset.zoom = String(Math.min(1.5, zoom + 0.25));
-  applyLayoutZoom();
-});
+  zoomInButton.addEventListener("click", () => {
+    const zoom = Number(layoutGrid.dataset.zoom || "1");
+    layoutGrid.dataset.zoom = String(Math.min(1.5, zoom + 0.25));
+    applyLayoutZoom();
+  });
+}
 
 const renderPropertyDetails = (project, unit) => {
   const village = getVillage(project.villageId);
@@ -442,19 +514,21 @@ const renderSelectedProject = () => {
   }
 };
 
-enquireButton.addEventListener("click", () => {
-  const project = getProject(selectedProjectId);
-  const unit = project && getUnit(project, selectedUnitId);
-  if (!project || !unit) {
-    return;
-  }
+if (isProjectPage) {
+  enquireButton.addEventListener("click", () => {
+    const project = getProject(selectedProjectId);
+    const unit = project && getUnit(project, selectedUnitId);
+    if (!project || !unit) {
+      return;
+    }
 
-  document.querySelector("#selected-village").value = getVillage(project.villageId)?.name || "";
-  document.querySelector("#selected-project").value = project.name;
-  document.querySelector("#selected-unit").value = unit.number;
-  enquiryStatus.textContent = "";
-  enquiryDialog.showModal();
-});
+    document.querySelector("#selected-village").value = getVillage(project.villageId)?.name || "";
+    document.querySelector("#selected-project").value = project.name;
+    document.querySelector("#selected-unit").value = unit.number;
+    enquiryStatus.textContent = "";
+    enquiryDialog.showModal();
+  });
+}
 
 dialogClose.addEventListener("click", () => enquiryDialog.close());
 
@@ -476,8 +550,20 @@ enquiryForm.addEventListener("submit", (event) => {
 window.addEventListener("storage", (event) => {
   if (event.key === dataApi.STORAGE_KEY) {
     data = dataApi.loadData();
-    renderProjectCards();
+    if (isProjectPage) {
+      renderSelectedProject();
+    } else {
+      renderProjectCards();
+    }
   }
 });
 
-renderProjectCards();
+if (isProjectPage) {
+  const requestedProjectId = new URLSearchParams(window.location.search).get("project");
+  const requestedProject = getProject(requestedProjectId);
+  const villageProject = data.projects.find((project) => project.villageId === selectedVillageId());
+  selectedProjectId = requestedProject?.id || villageProject?.id || "";
+  renderSelectedProject();
+} else {
+  renderProjectCards();
+}

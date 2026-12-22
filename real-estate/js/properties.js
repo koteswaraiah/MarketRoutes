@@ -17,6 +17,11 @@
         villageId: "kothapalli",
         propertyType: "residential",
         totalLandCents: 100,
+        tagline: "A Greener Tomorrow, A Better Living.",
+        location: {
+          label: "Kothapalli, Kurnool, Andhra Pradesh",
+          mapQuery: "Kothapalli Green Valley, Kothapalli, Kurnool, Andhra Pradesh"
+        },
         description: "A demonstration one-acre residential layout with configurable plot records.",
         allocations: {
           roads: 25,
@@ -40,6 +45,78 @@
           { id: "green-plot-2", number: "Plot 2", areaCents: 5, pricePerCent: 120000, status: "sold", image: "" },
           { id: "green-plot-3", number: "Plot 3", areaCents: 5, pricePerCent: 120000, status: "available", image: "" },
           { id: "green-plot-4", number: "Plot 4", areaCents: 5, pricePerCent: 120000, status: "reserved", image: "" }
+        ]
+      },
+      {
+        id: "kothapalli-palm-gardens",
+        name: "Kothapalli Palm Gardens",
+        villageId: "kothapalli",
+        propertyType: "residential",
+        totalLandCents: 100,
+        tagline: "Green Spaces for a Modern Community.",
+        location: {
+          label: "Kothapalli, Kurnool, Andhra Pradesh",
+          mapQuery: "Kothapalli Palm Gardens, Kothapalli, Kurnool, Andhra Pradesh"
+        },
+        description: "A demonstration residential community with configurable plot records.",
+        allocations: {
+          roads: 20,
+          commonAreas: 10,
+          amenities: 5,
+          setbacks: 10,
+          other: 5
+        },
+        progress: {
+          landAcquisition: 100,
+          landSurvey: 100,
+          layoutPlanning: 70,
+          governmentApprovals: 45,
+          roadDevelopment: 20,
+          infrastructureDevelopment: 10,
+          salesStarted: 0,
+          projectCompletion: 0
+        },
+        units: [
+          { id: "palm-plot-1", number: "Plot 1", areaCents: 5, pricePerCent: 115000, status: "available", image: "" },
+          { id: "palm-plot-2", number: "Plot 2", areaCents: 5, pricePerCent: 115000, status: "sold", image: "" },
+          { id: "palm-plot-3", number: "Plot 3", areaCents: 5, pricePerCent: 115000, status: "available", image: "" },
+          { id: "palm-plot-4", number: "Plot 4", areaCents: 5, pricePerCent: 115000, status: "reserved", image: "" }
+        ]
+      },
+      {
+        id: "kothapalli-sunrise-residency",
+        name: "Kothapalli Sunrise Residency",
+        villageId: "kothapalli",
+        propertyType: "residential",
+        totalLandCents: 100,
+        tagline: "A Bright Beginning for Every Family.",
+        location: {
+          label: "Kothapalli, Kurnool, Andhra Pradesh",
+          mapQuery: "Kothapalli Sunrise Residency, Kothapalli, Kurnool, Andhra Pradesh"
+        },
+        description: "A demonstration residential project with configurable plot records.",
+        allocations: {
+          roads: 22,
+          commonAreas: 8,
+          amenities: 5,
+          setbacks: 10,
+          other: 5
+        },
+        progress: {
+          landAcquisition: 100,
+          landSurvey: 90,
+          layoutPlanning: 65,
+          governmentApprovals: 40,
+          roadDevelopment: 15,
+          infrastructureDevelopment: 5,
+          salesStarted: 0,
+          projectCompletion: 0
+        },
+        units: [
+          { id: "sunrise-plot-1", number: "Plot 1", areaCents: 5, pricePerCent: 110000, status: "available", image: "" },
+          { id: "sunrise-plot-2", number: "Plot 2", areaCents: 5, pricePerCent: 110000, status: "available", image: "" },
+          { id: "sunrise-plot-3", number: "Plot 3", areaCents: 5, pricePerCent: 110000, status: "sold", image: "" },
+          { id: "sunrise-plot-4", number: "Plot 4", areaCents: 5, pricePerCent: 110000, status: "reserved", image: "" }
         ]
       },
       {
@@ -84,7 +161,42 @@
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed.villages) && Array.isArray(parsed.projects)) {
-          return parsed;
+          const missingProjects = demoData.projects.filter(
+            (demoProject) =>
+              !parsed.projects.some((savedProject) => savedProject.id === demoProject.id)
+          );
+          const missingVillages = demoData.villages.filter(
+            (demoVillage) =>
+              !parsed.villages.some((savedVillage) => savedVillage.id === demoVillage.id)
+          );
+          const mergedProjects = parsed.projects.map((savedProject) => {
+            const demoProject = demoData.projects.find(
+              (candidate) => candidate.id === savedProject.id
+            );
+            if (!demoProject) {
+              return savedProject;
+            }
+
+            const savedLocation = savedProject.location;
+            const shouldUseDemoLocation =
+              !savedLocation ||
+              savedLocation.label?.includes("Vizianagaram") ||
+              savedLocation.mapQuery?.includes("Vizianagaram");
+
+            return {
+              ...demoProject,
+              ...savedProject,
+              tagline: savedProject.tagline || demoProject.tagline,
+              location: shouldUseDemoLocation ? demoProject.location : savedLocation
+            };
+          });
+          const merged = {
+            ...parsed,
+            villages: [...parsed.villages, ...missingVillages],
+            projects: [...mergedProjects, ...missingProjects]
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+          return merged;
         }
       }
     } catch (error) {
