@@ -287,11 +287,6 @@ const renderDashboard = (project) => {
     backToProjects.href = `index.html?city=${encodeURIComponent(project.villageId)}`;
   }
 
-  if (!isProjectPage) {
-    navigationDialogClose.addEventListener("click", () => {
-      navigationDialog.close();
-    });
-  }
 };
 
 const createLayoutUnit = (project, unit) => {
@@ -415,6 +410,12 @@ if (isProjectPage) {
     const zoom = Number(layoutGrid.dataset.zoom || "1");
     layoutGrid.dataset.zoom = String(Math.min(1.5, zoom + 0.25));
     applyLayoutZoom();
+  });
+}
+
+if (!isProjectPage) {
+  navigationDialogClose.addEventListener("click", () => {
+    navigationDialog.close();
   });
 }
 
