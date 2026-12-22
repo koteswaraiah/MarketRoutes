@@ -177,11 +177,17 @@
               return savedProject;
             }
 
+            const savedLocation = savedProject.location;
+            const shouldUseDemoLocation =
+              !savedLocation ||
+              savedLocation.label?.includes("Vizianagaram") ||
+              savedLocation.mapQuery?.includes("Vizianagaram");
+
             return {
               ...demoProject,
               ...savedProject,
               tagline: savedProject.tagline || demoProject.tagline,
-              location: savedProject.location || demoProject.location
+              location: shouldUseDemoLocation ? demoProject.location : savedLocation
             };
           });
           const merged = {

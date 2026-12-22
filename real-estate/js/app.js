@@ -196,9 +196,11 @@ const renderProjectCards = () => {
       project.location?.label || `${selectedVillage?.name || ""}, Andhra Pradesh`;
     const mapQuery =
       project.location?.mapQuery || `${project.name}, ${locationLabel}`;
-    const mapUrl = new URL("https://www.google.com/maps/search/");
+    const mapUrl = new URL("https://www.google.com/maps/dir/");
     mapUrl.searchParams.set("api", "1");
-    mapUrl.searchParams.set("query", mapQuery);
+    mapUrl.searchParams.set("origin", "My Location");
+    mapUrl.searchParams.set("destination", mapQuery);
+    mapUrl.searchParams.set("travelmode", "driving");
     const card = document.createElement("article");
     card.className = "project-card";
     card.innerHTML = `
@@ -214,7 +216,7 @@ const renderProjectCards = () => {
           <p class="project-tagline">${escapeHtml(project.tagline || "")}</p>
         </div>
       </div>
-      <a class="project-location" href="${escapeHtml(mapUrl.href)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHtml(project.name)} location in Google Maps">
+      <a class="project-location" href="${escapeHtml(mapUrl.href)}" target="_blank" rel="noopener noreferrer" aria-label="Get directions to ${escapeHtml(project.name)} in Google Maps">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"/>
           <circle cx="12" cy="10" r="2.5"/>
