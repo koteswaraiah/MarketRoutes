@@ -19,8 +19,8 @@
         totalLandCents: 100,
         tagline: "A Greener Tomorrow, A Better Living.",
         location: {
-          label: "Kothapalli, Vizianagaram, Andhra Pradesh",
-          mapQuery: "Kothapalli Green Valley, Kothapalli, Vizianagaram, Andhra Pradesh"
+          label: "Kothapalli, Kurnool, Andhra Pradesh",
+          mapQuery: "Kothapalli Green Valley, Kothapalli, Kurnool, Andhra Pradesh"
         },
         description: "A demonstration one-acre residential layout with configurable plot records.",
         allocations: {
@@ -55,8 +55,8 @@
         totalLandCents: 100,
         tagline: "Green Spaces for a Modern Community.",
         location: {
-          label: "Kothapalli, Vizianagaram, Andhra Pradesh",
-          mapQuery: "Kothapalli Palm Gardens, Kothapalli, Vizianagaram, Andhra Pradesh"
+          label: "Kothapalli, Kurnool, Andhra Pradesh",
+          mapQuery: "Kothapalli Palm Gardens, Kothapalli, Kurnool, Andhra Pradesh"
         },
         description: "A demonstration residential community with configurable plot records.",
         allocations: {
@@ -91,8 +91,8 @@
         totalLandCents: 100,
         tagline: "A Bright Beginning for Every Family.",
         location: {
-          label: "Kothapalli, Vizianagaram, Andhra Pradesh",
-          mapQuery: "Kothapalli Sunrise Residency, Kothapalli, Vizianagaram, Andhra Pradesh"
+          label: "Kothapalli, Kurnool, Andhra Pradesh",
+          mapQuery: "Kothapalli Sunrise Residency, Kothapalli, Kurnool, Andhra Pradesh"
         },
         description: "A demonstration residential project with configurable plot records.",
         allocations: {
