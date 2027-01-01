@@ -38,6 +38,8 @@ const enquiryStatus = document.querySelector("#enquiry-message-status");
 const nativeMobileLinks = document.querySelectorAll(".native-mobile-link");
 const navigationDialog = document.querySelector("#navigation-dialog");
 const navigationDialogClose = document.querySelector("#navigation-dialog-close");
+const callDialog = document.querySelector("#call-dialog");
+const callDialogClose = document.querySelector("#call-dialog-close");
 const isProjectPage = projectList === null;
 
 if (isProjectPage) {
@@ -63,7 +65,9 @@ if (isProjectPage) {
     !(enquiryDialog instanceof HTMLDialogElement) ||
     !(enquiryForm instanceof HTMLFormElement) ||
     !(dialogClose instanceof HTMLButtonElement) ||
-    !(enquiryStatus instanceof HTMLElement)
+    !(enquiryStatus instanceof HTMLElement) ||
+    !(callDialog instanceof HTMLDialogElement) ||
+    !(callDialogClose instanceof HTMLButtonElement)
   ) {
     throw new Error("The Real Estate project page is missing required elements.");
   }
@@ -75,7 +79,9 @@ if (isProjectPage) {
   !(dialogClose instanceof HTMLButtonElement) ||
   !(enquiryStatus instanceof HTMLElement) ||
   !(navigationDialog instanceof HTMLDialogElement) ||
-  !(navigationDialogClose instanceof HTMLButtonElement)
+  !(navigationDialogClose instanceof HTMLButtonElement) ||
+  !(callDialog instanceof HTMLDialogElement) ||
+  !(callDialogClose instanceof HTMLButtonElement)
 ) {
   throw new Error("The Real Estate project listing page is missing required elements.");
 }
@@ -225,11 +231,21 @@ const isMobileDevice = () => {
 
 nativeMobileLinks.forEach((link) => {
   link.addEventListener("click", (event) => {
+    if (link.href.startsWith("tel:") && !isMobileDevice()) {
+      event.preventDefault();
+      callDialog.showModal();
+      return;
+    }
+
     if (isMobileDevice()) {
       event.preventDefault();
       window.location.href = link.href;
     }
   });
+});
+
+callDialogClose.addEventListener("click", () => {
+  callDialog.close();
 });
 
 const renderProjectCards = () => {
