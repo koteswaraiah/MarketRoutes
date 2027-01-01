@@ -35,6 +35,7 @@ const enquiryDialog = document.querySelector("#enquiry-dialog");
 const enquiryForm = document.querySelector("#enquiry-form");
 const dialogClose = document.querySelector("#dialog-close");
 const enquiryStatus = document.querySelector("#enquiry-message-status");
+const nativeMobileLinks = document.querySelectorAll(".native-mobile-link");
 const navigationDialog = document.querySelector("#navigation-dialog");
 const navigationDialogClose = document.querySelector("#navigation-dialog-close");
 const isProjectPage = projectList === null;
@@ -221,6 +222,15 @@ const isMobileDevice = () => {
 
   return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 };
+
+nativeMobileLinks.forEach((link) => {
+  link.addEventListener("click", (event) => {
+    if (isMobileDevice()) {
+      event.preventDefault();
+      window.location.href = link.href;
+    }
+  });
+});
 
 const renderProjectCards = () => {
   const selectedVillage = getVillage(selectedVillageId());
