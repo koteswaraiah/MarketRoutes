@@ -1020,7 +1020,10 @@ textarea {
 
 .call-dialog .primary-button {
   min-width: 122px;
+  border: 0;
   background: #4a762c;
+  color: #fff;
+  box-shadow: 0 7px 18px rgba(74, 118, 44, 0.18);
 }
 
 .dialog-content {
