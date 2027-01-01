@@ -480,6 +480,13 @@ a {
   color: #25205e;
 }
 
+.site-footer .footer-quote {
+  grid-column: 1 / -1;
+  margin: 18px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(116, 23, 232, 0.12);
+}
+
 .footer-contact {
   max-width: 760px;
 }
@@ -733,6 +740,10 @@ a {
     grid-template-columns: 1fr;
     align-items: start;
     padding: 28px 18px;
+  }
+
+  .site-footer .footer-quote {
+    grid-column: 1;
   }
 
   .footer-details {
