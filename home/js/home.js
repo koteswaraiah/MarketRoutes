@@ -3,6 +3,7 @@
 const villagePicker = document.querySelector("#village-select");
 const locationStatus = document.querySelector("#location-status");
 const categoryLinks = document.querySelectorAll(".petal");
+const nativeMobileLinks = document.querySelectorAll(".native-mobile-link");
 
 if (!(villagePicker instanceof HTMLSelectElement)) {
   throw new Error("The village selector is missing from the home page.");
@@ -27,3 +28,22 @@ const updateCategoryLocations = () => {
 
 villagePicker.addEventListener("change", updateCategoryLocations);
 updateCategoryLocations();
+
+const isMobileDevice = () => {
+  const userAgentData = navigator.userAgentData;
+
+  if (userAgentData && typeof userAgentData.mobile === "boolean") {
+    return userAgentData.mobile;
+  }
+
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+};
+
+nativeMobileLinks.forEach((link) => {
+  link.addEventListener("click", (event) => {
+    if (isMobileDevice()) {
+      event.preventDefault();
+      window.location.href = link.href;
+    }
+  });
+});
