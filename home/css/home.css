@@ -563,10 +563,7 @@ a {
   padding: 0;
   border: 0;
   border-radius: 22px;
-  border: 1px solid #ded4ef;
-  background:
-    radial-gradient(circle at 50% 0%, rgba(116, 23, 232, 0.09), transparent 11rem),
-    #fff;
+  background: #fff;
   color: #17234f;
   box-shadow: 0 26px 80px rgba(58, 35, 90, 0.32);
 }
@@ -590,8 +587,8 @@ a {
   place-items: center;
   margin-bottom: 18px;
   border-radius: 50%;
-  background: #eee8f6;
-  color: #7417e8;
+  background: #edf5e5;
+  color: #4a762c;
   font-size: 1.75rem;
 }
 
