@@ -4,6 +4,8 @@ const villagePicker = document.querySelector("#village-select");
 const locationStatus = document.querySelector("#location-status");
 const categoryLinks = document.querySelectorAll(".petal");
 const nativeMobileLinks = document.querySelectorAll(".native-mobile-link");
+const callDialog = document.querySelector("#call-dialog");
+const callDialogClose = document.querySelector("#call-dialog-close");
 
 if (!(villagePicker instanceof HTMLSelectElement)) {
   throw new Error("The village selector is missing from the home page.");
@@ -11,6 +13,10 @@ if (!(villagePicker instanceof HTMLSelectElement)) {
 
 if (!(locationStatus instanceof HTMLElement) || categoryLinks.length === 0) {
   throw new Error("The home page location status or category links are missing.");
+}
+
+if (!(callDialog instanceof HTMLDialogElement) || !(callDialogClose instanceof HTMLButtonElement)) {
+  throw new Error("The mobile call dialog is missing from the home page.");
 }
 
 const updateCategoryLocations = () => {
@@ -41,9 +47,19 @@ const isMobileDevice = () => {
 
 nativeMobileLinks.forEach((link) => {
   link.addEventListener("click", (event) => {
+    if (link.href.startsWith("tel:") && !isMobileDevice()) {
+      event.preventDefault();
+      callDialog.showModal();
+      return;
+    }
+
     if (isMobileDevice()) {
       event.preventDefault();
       window.location.href = link.href;
     }
   });
+});
+
+callDialogClose.addEventListener("click", () => {
+  callDialog.close();
 });
